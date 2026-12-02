@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV - Kim Sanghyeon (김상현)</title>
-<meta name="description" content="Kim Sanghyeon · Blockchain Node Operations · Infrastructure">
+<meta name="description" content="Kim Sanghyeon · Security Operations · Infrastructure Security · Smart-contract Security">
 <script>try{var p=new URLSearchParams(location.search).get('lang');var l=p==='ko'||p==='en'?p:localStorage.getItem('cvlang');document.documentElement.setAttribute('data-lang',l==='ko'?'ko':'en');}catch(e){document.documentElement.setAttribute('data-lang','en');}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,9 +36,7 @@
   .title .sub{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--sec);text-transform:uppercase;letter-spacing:.05em;}
   .title .contact{font-family:var(--mono);font-size:12px;color:var(--sec);margin-top:10px;}
   .title .contact a{color:var(--red-d);font-weight:700;}
-  .title-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:22px;flex-wrap:wrap;}
-  .title-foot .lede{margin:0;flex:1 1 420px;font-size:16px;color:var(--muted);line-height:1.6;}
-  .title-foot .lede b{color:var(--ink);font-weight:700;}
+  .title-foot{display:flex;justify-content:flex-end;align-items:flex-end;gap:28px;margin-top:22px;flex-wrap:wrap;}
   .title-foot .acts{display:flex;gap:9px;flex:none;}
   .title .btn{font-family:var(--mono);font-weight:700;font-size:12px;border:2px solid var(--ink);padding:8px 13px;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;background:none;color:var(--ink);white-space:nowrap;}
   .title .btn:hover{background:var(--red-d);border-color:var(--red-d);color:#fff;}
@@ -76,6 +74,29 @@
   .sec-h{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:22px;}
   .sec-h .n{display:none;}
   .sec-h h2{font-weight:800;font-size:22px;letter-spacing:-.01em;margin:0;}
+  #edu .sec-h h2,#interest .sec-h h2{font-size:26px;}
+  .interest-list{margin:0;padding-left:21px;color:var(--ink);font-size:15px;line-height:1.7;}
+  .interest-list li{margin:5px 0;}
+  .interest-list li::marker{color:var(--ink);}
+  #edu .edu-details{margin:8px 0 0;padding-left:21px;color:var(--ink);font-size:14.5px;line-height:1.6;}
+  #edu .edu-details li{margin:4px 0;}
+  #edu .edu-details li::marker{color:var(--ink);}
+  #edu .role{font-size:17px;font-weight:700;}
+  .additional-list{margin:0;padding-left:21px;color:var(--ink);font-size:14.5px;line-height:1.65;}
+  .additional-list li{margin:9px 0;}
+  .additional-list li::marker{color:var(--ink);}
+  .additional-list strong{font-weight:700;}
+
+  /* experience hierarchy */
+  #exp .company + .company{margin-top:28px;}
+  #exp .company-head,#exp .workstream-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;}
+  #exp .company-name{font-size:19px;font-weight:800;color:var(--ink);line-height:1.35;}
+  #exp .company-date{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  #exp .workstream{margin-top:17px;}
+  #exp .workstream-title{font-size:15.5px;font-weight:500;font-style:italic;color:var(--ink);line-height:1.4;}
+  #exp .workstream ul{margin:6px 0 0;padding-left:18px;color:var(--ink);font-size:14px;line-height:1.65;}
+  #exp .workstream li{margin:4px 0;}
+  #exp .workstream li::marker{color:var(--ink);}
 
   /* entry */
   .ent{padding:16px 0 20px;border-bottom:1px solid var(--hair);}
@@ -95,15 +116,8 @@
   .ent ul{margin:11px 0 0;padding-left:17px;color:var(--muted);font-size:14px;line-height:1.68;}
   .ent ul li{margin:4px 0;}
   .ent ul li::marker{color:var(--red);}
-  .ent ul li b{color:var(--ink);font-weight:700;}
   .ent ul ul{margin:5px 0 2px;padding-left:16px;font-size:13.5px;}
   .ent ul ul li::marker{content:"- ";color:var(--faint);}
-
-  /* expertise rows */
-  .kv{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--hair);align-items:start;}
-  .kv:last-child{border-bottom:none;}
-  .kv .kk{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--red-d);text-transform:uppercase;letter-spacing:.05em;padding-top:3px;}
-  .kv .vv{color:var(--ink);font-size:14.5px;}
 
   footer{border-top:3px solid var(--line);}
   footer .in{max-width:1040px;margin:0 auto;padding:24px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-weight:700;font-size:13px;color:var(--sec);text-transform:uppercase;letter-spacing:.03em;}
@@ -129,8 +143,10 @@
   .print-head,.print-only{display:none;}
   @media print{
     @page{size:A4;margin:14mm 16mm;}
+    :root{--red:#000;--red-d:#000;}
     .mast,.idx,footer,.title,.lb,.pweb{display:none!important;}
     html{scroll-behavior:auto;}
+    html,body{background:#fff!important;}
     body{font-size:9.8pt;line-height:1.42;color:#1a1a1a;font-family:var(--head);}
     .print-only{display:block;}
 
@@ -145,42 +161,53 @@
     /* ---- body ---- */
     .cv{grid-template-columns:1fr;gap:0;padding:0;}
     .body{display:flex;flex-direction:column;padding-top:0;}
-    #summary{order:-3;} #edu{order:-2;} #skill{order:-1;}
+    #edu{order:-1;margin-bottom:14px;}
 
-    /* ---- sections: burgundy heading + full rule ---- */
-    .sec{padding:0;margin:0;} .sec + .sec{margin-top:11px;}
-    .sec-h{display:block;margin:0 0 5px;padding-bottom:2px;border-bottom:.9px solid #C9C9CD;}
+    /* ---- sections: black heading + full rule ---- */
+    .sec{padding:0;margin:0;} .sec + .sec{margin-top:16px;}
+    .sec-h{display:block;margin:0 0 8px;padding-bottom:4px;border-bottom:1.2px solid #333;}
     .sec-h .n{display:none;}
-    .sec-h h2{font-weight:800;font-size:10.5pt;color:var(--red-d);text-transform:uppercase;letter-spacing:.14em;}
-    .summary{margin:0;font-size:9.6pt;color:#222;line-height:1.5;}
-    .summary b{font-weight:700;color:#000;}
+    .sec-h h2{font-weight:900;font-size:11.5pt;color:#000;text-transform:uppercase;letter-spacing:.12em;}
+    #edu .sec-h h2,#interest .sec-h h2{font-size:13pt;}
+    .interest-list{margin:0;padding-left:19px;font-size:9.8pt;color:#111;line-height:1.55;}
+    .interest-list li{margin:3px 0;}
+    #edu .edu-details{margin:6px 0 0;padding-left:19px;font-size:9.8pt;color:#111;line-height:1.5;}
+    #edu .edu-details li{margin:3px 0;}
+    .additional-list{margin:0;padding-left:19px;font-size:9.8pt;color:#111;line-height:1.5;}
+    .additional-list li{margin:6px 0;}
+
+    #exp .company + .company{margin-top:20px;}
+    #exp .company-name{font-size:10.9pt;font-weight:800;color:#000;}
+    #exp .company-date{font-family:var(--head);font-size:9.2pt;font-weight:500;font-style:italic;color:#222;padding-right:8px;}
+    #exp .workstream{margin-top:8px;break-inside:avoid;}
+    #exp .workstream-title{font-size:9.9pt;font-weight:500;font-style:italic;color:#111;}
+    #exp .workstream ul{margin:4px 0 0;padding-left:15px;font-size:9.5pt;line-height:1.5;color:#111;}
+    #exp .workstream li{margin:2px 0;}
 
     /* ---- entries ---- */
-    .ent{padding:4px 0 5px;border:none;}
+    .ent{padding:6px 0 8px;border:none;}
     .ent-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
-    .ent .role{font-size:10pt;font-weight:700;color:#000;}
+    .ent .role{font-size:10.5pt;font-weight:800;color:#000;}
+    #edu .role{font-size:10.5pt;font-weight:700;}
     .ent .org{color:#000;font-weight:400;font-style:italic;}
     .ent .org a{color:var(--red-d);border-bottom:none;font-style:italic;}
     .ent a.src{color:var(--red-d);border-bottom:none;font-style:italic;}
-    .ent .date{font-family:var(--head);font-weight:400;font-size:9pt;font-style:italic;color:#333;text-transform:none;letter-spacing:0;}
-    .ent .place{font-family:var(--head);font-style:italic;font-size:9pt;color:#555;text-transform:none;letter-spacing:0;margin-top:1px;}
-    .ent ul{margin-top:3px;padding-left:14px;}
-    .ent ul li{margin:1.5px 0;color:#1a1a1a;}
+    .ent .date{font-family:var(--head);font-weight:500;font-size:9.2pt;font-style:italic;color:#222;text-transform:none;letter-spacing:0;padding-right:8px;}
+    .ent .place{font-family:var(--head);font-style:italic;font-size:9.2pt;color:#333;text-transform:none;letter-spacing:0;margin-top:2px;}
+    .ent ul{margin-top:5px;padding-left:16px;}
+    .ent ul li{margin:3px 0;color:#1a1a1a;}
     .ent ul li::marker{color:#000;}
-    .ent ul li b{font-weight:700;color:#000;}
     .ent ul ul{margin:2px 0;padding-left:14px;font-size:9.3pt;}
     .ent ul ul li{color:#333;}
     .ent ul ul li::marker{content:"◦  ";color:#666;}
 
-    /* ---- technical skills (label : value) ---- */
-    .kv{padding:1.5px 0;border:none;grid-template-columns:118px 1fr;gap:8px;}
-    .kv .kk{font-family:var(--head);font-weight:700;font-size:9.3pt;color:#000;text-transform:none;letter-spacing:0;padding-top:0;}
-    .kv .vv{font-size:9.3pt;color:#222;}
-
     .sec-h{break-after:avoid;}
     .ent{break-inside:avoid;}
+    #pub{break-before:page;}
     a{color:inherit;text-decoration:none;}
     .ent .org a::after,.ent a.src::after,.ent a.src.lbtrig::after{content:"";}
+    a[href]{color:#1D4F79!important;text-decoration:underline!important;text-decoration-thickness:.7px;text-underline-offset:2px;}
+    #act a[href]{color:#000!important;text-decoration:none!important;}
   }
 </style>
 </head>
@@ -188,7 +215,7 @@
 
 <div class="print-head" aria-hidden="true">
   <div class="ph-name">Kim Sanghyeon <span class="ph-ko">김상현</span></div>
-  <div class="ph-title">Blockchain Validator · Infra · Smart-contract Security</div>
+  <div class="ph-title">Infrastructure Security · Blockchain Validators · Smart Contract Security</div>
   <div class="ph-contact"><a href="tel:+821099182862">010-9918-2862</a>&nbsp;·&nbsp;<a href="mailto:tkdgusrns456@korea.ac.kr">tkdgusrns456@korea.ac.kr</a>&nbsp;·&nbsp;Seoul, KR&nbsp;·&nbsp;<a href="https://github.com/u5er99">github.com/u5er99</a></div>
 </div>
 
@@ -199,10 +226,9 @@
 
 <section class="title">
   <h1><span class="en">Kim Sanghyeon</span><span class="ko">김상현</span><span class="r">.</span></h1>
-  <div class="sub"><span class="en">Blockchain Validator · Infra · Smart-contract Security</span><span class="ko">블록체인 밸리데이터 · 인프라 · 스마트컨트랙트 보안</span></div>
+  <div class="sub"><span class="en">Infrastructure Security · Blockchain Validators · Smart Contract Security</span><span class="ko">인프라 보안 · 블록체인 밸리데이터 · 스마트컨트랙트 보안</span></div>
   <div class="contact"><a href="tel:+821099182862">010-9918-2862</a> · <a href="mailto:tkdgusrns456@korea.ac.kr">tkdgusrns456@korea.ac.kr</a></div>
   <div class="title-foot">
-    <p class="lede"><span class="en">Interested in blockchain infrastructure and <b>smart-contract security</b>.</span><span class="ko">블록체인 인프라와 <b>스마트컨트랙트 보안</b>에 관심을 둡니다.</span></p>
     <div class="acts">
       <button class="btn lang" id="langBtn" onclick="toggleLang()">한국어</button>
       <div class="dl">
@@ -221,12 +247,13 @@
   <nav class="idx">
     <div class="lbl">Index</div>
     <div class="nav">
-      <a href="#skill"><span class="n">01</span><span class="en">Expertise</span><span class="ko">전문분야</span></a>
+      <a href="#interest"><span class="n">01</span><span class="en">Professional Interests</span><span class="ko">관심 분야</span></a>
       <a href="#exp"><span class="n">02</span><span class="en">Experience</span><span class="ko">경력</span></a>
       <a href="#pub"><span class="n">03</span><span class="en">Publication &amp; Talk</span><span class="ko">논문·발표</span></a>
       <a href="#proj"><span class="n">04</span><span class="en">Projects</span><span class="ko">프로젝트</span></a>
       <a href="#act"><span class="n">05</span><span class="en">Activities</span><span class="ko">활동·교육</span></a>
       <a href="#edu"><span class="n">06</span><span class="en">Education</span><span class="ko">학력</span></a>
+      <a href="#additional"><span class="n">07</span><span class="en">Additional Information</span><span class="ko">추가 정보</span></a>
     </div>
     <div class="ct">
       <div class="lbl">Contact</div>
@@ -241,49 +268,48 @@
   <!-- body -->
   <main class="body">
 
-    <section class="sec print-only" id="summary">
-      <div class="sec-h"><span class="n">00</span><h2><span class="en">Summary</span><span class="ko">요약</span></h2></div>
-      <p class="summary"><span class="en">Blockchain infrastructure engineer operating Kaia, Avalanche, and Celestia validators. Built an AWS jump server for controlled access and Prometheus/Grafana monitoring with multi-channel alerts. Also researched smart-contract security and reported a prediction-market vulnerability (<b>$1,000 bounty</b>).</span><span class="ko">Kaia·Avalanche·Celestia 밸리데이터를 운영하는 블록체인 인프라 엔지니어. 접근 통제를 위한 AWS 점프 서버와 다중 채널 알림을 갖춘 Prometheus·Grafana 모니터링을 구축했습니다. 스마트컨트랙트 보안 연구로 예측시장 취약점을 제보해 <b>$1,000 바운티</b>를 받았습니다.</span></p>
-    </section>
-
-    <section class="sec" id="skill">
-      <div class="sec-h"><span class="n">01</span><h2><span class="en">Expertise</span><span class="ko">전문 분야 · 기술</span></h2></div>
-      <div class="kv"><div class="kk"><span class="en">Focus</span><span class="ko">관심 분야</span></div><div class="vv"><span class="en">Blockchain node operations · Blockchain infrastructure · Smart-contract security</span><span class="ko">블록체인 노드 운영 · 블록체인 인프라 · 스마트컨트랙트 보안</span></div></div>
-      <div class="kv"><div class="kk">Infra</div><div class="vv">Linux · AWS (EC2·VPC·EIP) · OVH Bare Metal · Prometheus · Grafana · RAID</div></div>
-      <div class="kv"><div class="kk">Security</div><div class="vv">Solidity · Foundry · pwntools · gdb · IDA/Ghidra · Threat Modeling</div></div>
-      <div class="kv"><div class="kk">Lang</div><div class="vv">Python · C · Solidity · Git</div></div>
-      <div class="kv"><div class="kk"><span class="en">Cert</span><span class="ko">자격증</span></div><div class="vv"><span class="en">Network Administrator Lv.2</span><span class="ko">네트워크 관리사 2급</span></div></div>
+    <section class="sec" id="interest">
+      <div class="sec-h"><span class="n">01</span><h2><span class="en">Professional Interests</span><span class="ko">관심 분야</span></h2></div>
+      <ul class="interest-list">
+        <li><span class="en">Security architecture design</span><span class="ko">보안 아키텍처 설계</span></li>
+        <li><span class="en">Security risk assessment and threat modeling</span><span class="ko">보안 위험 평가와 위협 모델링</span></li>
+        <li><span class="en">Smart-contract security and vulnerability analysis</span><span class="ko">스마트컨트랙트 보안과 취약점 분석</span></li>
+        <li><span class="en">Infrastructure security and operations</span><span class="ko">인프라 보안 및 운영</span></li>
+      </ul>
     </section>
 
     <section class="sec" id="exp">
       <div class="sec-h"><span class="n">02</span><h2><span class="en">Experience</span><span class="ko">경력</span></h2></div>
 
-      <div class="ent">
-        <div class="ent-top">
-          <div><span class="role"><span class="en">Blockchain Validator · Infrastructure Engineer</span><span class="ko">블록체인 밸리데이터 · 인프라 엔지니어</span></span> <span class="org">- <a href="https://anam145.io">Anam145</a></span></div>
-          <span class="date">2026.05 - <span class="en">Present</span><span class="ko">현재</span></span>
+      <div class="company">
+        <div class="company-head"><span class="company-name">Anam145</span><span class="company-date">2026.05 - <span class="en">Present · Full-time</span><span class="ko">현재 · 정규직</span></span></div>
+        <div class="workstream">
+          <div class="workstream-head"><span class="workstream-title"><span class="en">Multi-chain Validator Operations</span><span class="ko">멀티체인 밸리데이터 운영</span></span></div>
+          <ul>
+            <li><span class="en">Operate Kaia, Avalanche, and Celestia validators and in-house infrastructure.</span><span class="ko">Kaia·Avalanche·Celestia 밸리데이터와 사내 인프라 운영</span></li>
+            <li><span class="en">Built an AWS jump server to remove direct exposure and enforce a single access point.</span><span class="ko">AWS 점프 서버를 구축해 서버 직접 노출을 차단하고 접근 경로를 단일화</span></li>
+            <li><span class="en">Set up Prometheus/Grafana monitoring with multi-channel alerts.</span><span class="ko">Prometheus·Grafana 기반 모니터링과 멀티채널 알림 구축</span></li>
+          </ul>
         </div>
-        <div class="place"><span class="en">Full-time · Infra team · Validator operations</span><span class="ko">정규직 · 인프라팀 · 밸리데이터 운영</span></div>
-        <ul>
-          <li><span class="en">Operate multi-chain validators (<b>Kaia</b> · Avalanche · Celestia) and in-house infrastructure</span><span class="ko">멀티체인 밸리데이터(<b>Kaia</b> · Avalanche · Celestia)와 사내 인프라 운영</span>
-            <ul>
-              <li><span class="en">Built an <b>AWS jump server</b> to remove direct exposure and enforce a single access point</span><span class="ko"><b>AWS JumpServer</b> 구축 - 직접 노출 차단·단일 진입점 접근 통제</span></li>
-              <li><span class="en">Set up <b>Prometheus·Grafana</b> monitoring with multi-channel alerts</span><span class="ko"><b>Prometheus·Grafana</b> 모니터링·다중 채널 알림 구축</span></li>
-            </ul>
-          </li>
-        </ul>
+        <div class="workstream">
+          <div class="workstream-head"><span class="workstream-title"><span class="en">Document Security Platform</span><span class="ko">문서 보안 플랫폼</span></span></div>
+          <ul>
+            <li><span class="en">Developed a service that automatically masks personal information in documents before they are sent to external AI.</span><span class="ko">문서를 외부 AI로 전송하기 전에 개인정보를 자동으로 가리는 서비스 개발</span></li>
+            <li><span class="en">Split data into per-company database files and opened only the database of the company verified from the login session, so a missed permission check cannot expose another company’s data.</span><span class="ko">회사별 DB 파일을 분리하고 요청마다 로그인 세션에서 확인한 소속 회사의 DB만 열도록 설계해, 권한 검사가 누락돼도 다른 회사 데이터가 노출되지 않는 구조 구현</span></li>
+            <li><span class="en">Designed a single storage path for sensitive data and per-company, per-project key scopes with future KMS integration in mind.</span><span class="ko">민감 데이터가 단일 저장 경로를 거치도록 설계하고, 향후 KMS 연동을 고려해 회사·프로젝트별 키 범위 정의</span></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="ent">
-        <div class="ent-top">
-          <div><span class="role"><span class="en">Information Security Specialist · SOC</span><span class="ko">정보보호병 · 보안 관제 (SOC)</span></span> <span class="org">- <span class="en">Defense Integrated Data Center</span><span class="ko">국방통합데이터센터</span></span></div>
-          <span class="date">2022.07 - 2024.01</span>
+      <div class="company">
+        <div class="company-head"><span class="company-name"><span class="en">Defense Integrated Data Center</span><span class="ko">국방통합데이터센터</span></span><span class="company-date">2022.07 - 2024.01</span></div>
+        <div class="workstream">
+          <div class="workstream-head"><span class="workstream-title"><span class="en">ROK Army · Security Operations Center (SOC)</span><span class="ko">육군 · 보안관제실(SOC)</span></span></div>
+          <ul>
+            <li><span class="en">Analyzed network traffic with IPS and WAF tools, and blocked malicious emails and IPs.</span><span class="ko">IPS·WAF로 네트워크 트래픽을 분석하고 악성 메일·IP 차단</span></li>
+            <li><span class="en">Detected and responded to threats using IDS and security logs.</span><span class="ko">IDS와 보안 로그를 활용해 위협 탐지·대응</span></li>
+          </ul>
         </div>
-        <div class="place"><span class="en">ROK Army · Monitoring</span><span class="ko">육군 · 관제실</span></div>
-        <ul>
-          <li><span class="en">Packet analysis with IPS·WAF; blocked malicious mail and IPs.</span><span class="ko">IPS·WAF로 패킷 분석, 악성 메일·악성 IP 차단</span></li>
-          <li><span class="en">Real-time threat detection and response using IDS and security-log tools.</span><span class="ko">IDS·보안 로그 분석 도구로 실시간 보안 위협 탐지·대응</span></li>
-        </ul>
       </div>
     </section>
 
@@ -292,7 +318,7 @@
 
       <div class="ent">
         <div class="ent-top">
-          <div><span class="role"><span class="en">Structural Limits of PQC Migration in Ethereum Smart Contracts</span><span class="ko">이더리움 스마트 컨트랙트 환경에서의 PQC 전환 구조적 한계</span></span> <span class="org">- <a href="https://di0zxmb8pwajl.cloudfront.net/kiisc/conference/ciscs2026/ciscs2026-programbook-0507.pdf">CISC-S'26</a></span></div>
+          <div><span class="role"><span class="en">Structural Limits of PQC Migration in Ethereum Smart Contracts</span><span class="ko">이더리움 스마트 컨트랙트 환경에서의 PQC 전환 구조적 한계</span></span> <span class="org">- CISC-S'26</span></div>
           <span class="date">2026.01 - 2026.05</span>
         </div>
         <div class="place"><span class="en">Survey paper · Co-author</span><span class="ko">서베이 논문 · 공저</span></div>
@@ -308,7 +334,7 @@
         </div>
         <div class="place pweb"><a class="src lbtrig" href="/assets/docs/hack-2026-session.png" onclick="return openLb(event)"><span class="en">Talk session</span><span class="ko">발표 세션</span></a> · <a class="src" href="/assets/docs/hack-2026-funarchy.pdf" download><span class="en">Slides</span><span class="ko">발표자료</span> ↓</a></div>
         <ul>
-          <li><span class="en">A four-topic talk on prediction-market security - off/on-chain latency abuse, single-oracle dependence, 51% oracle-governance attack, and Opinion overflow trade-blocking.</span><span class="ko">예측시장 보안 <b>4개 주제 발표</b> - 오프체인↔온체인 latency 악용, 정산 단일 데이터소스 의존, 오라클 거버넌스 51% 공격, Opinion Overflow 거래 차단</span></li>
+          <li><span class="en">A four-topic talk on prediction-market security - off/on-chain latency abuse, single-oracle dependence, 51% oracle-governance attack, and Opinion overflow trade-blocking.</span><span class="ko">예측시장 보안 4개 주제 발표 - 오프체인↔온체인 latency 악용, 정산 단일 데이터소스 의존, 오라클 거버넌스 51% 공격, Opinion Overflow 거래 차단</span></li>
         </ul>
       </div>
     </section>
@@ -323,8 +349,8 @@
         </div>
         <div class="place"><a class="src" href="https://funarchy.gitbook.io/funarchy">funarchy.gitbook.io</a></div>
         <ul>
-          <li><span class="en"><b>Led the team.</b> Threat-modeled prediction-market protocols - <b>21 vulnerability patterns across 5 security domains</b>, assessing <b>9 live protocols</b> (Polymarket, Opinion, ...).</span><span class="ko"><b>팀장으로 리드.</b> Web3 예측시장 프로토콜을 대상으로 위협 모델링 - <b>5개 보안 영역 × 21종 취약점 패턴</b> 정리, 실제 프로토콜 <b>9종</b>(Polymarket·Opinion 등) 진단</span></li>
-          <li><span class="en">Found an <b>integer-overflow vulnerability in Opinion's settlement</b> that could block a specific user's trades → PoC · report → <b>$1,000 bug bounty</b>.</span><span class="ko">Opinion 정산의 <b>Integer Overflow로 특정 사용자 거래를 차단하는 취약점 발견</b> → PoC·제보 → 버그바운티 <b>$1,000</b></span></li>
+          <li><span class="en">Led the team. Threat-modeled prediction-market protocols - 21 vulnerability patterns across 5 security domains, assessing 9 live protocols (Polymarket, Opinion, ...).</span><span class="ko">팀장으로 리드. Web3 예측시장 프로토콜을 대상으로 위협 모델링 - 5개 보안 영역 × 21종 취약점 패턴 정리, 실제 프로토콜 9종(Polymarket·Opinion 등) 진단</span></li>
+          <li><span class="en">Found an integer-overflow vulnerability in Opinion's settlement that could block a specific user's trades → PoC · report → $1,000 bug bounty.</span><span class="ko">Opinion 정산의 Integer Overflow로 특정 사용자 거래를 차단하는 취약점 발견 → PoC·제보 → 버그바운티 $1,000</span></li>
         </ul>
       </div>
     </section>
@@ -333,10 +359,9 @@
       <div class="sec-h"><span class="n">05</span><h2><span class="en">Activities</span><span class="ko">활동 · 교육</span></h2></div>
 
       <div class="ent">
-        <div class="ent-top"><div><span class="role"><span class="en">Blockchain Valley · Research Team</span><span class="ko">블록체인 밸리 · 리서치팀</span></span> <span class="org">- <a href="https://medium.com/blockchain-valley">medium</a></span></div><span class="date">2026.03 - <span class="en">Present</span><span class="ko">현재</span></span></div>
+        <div class="ent-top"><div><span class="role"><span class="en">Blockchain Valley · Research Team</span><span class="ko">블록체인 밸리 · 리서치팀</span></span> <span class="org">- <a href="https://blog.blockchainvalley.ac/rwa%EC%99%80-%EC%98%A4%EB%9D%BC%ED%81%B4%EC%9D%98%EA%B7%BC%EB%B3%B8%EC%A0%81-%EB%AA%A8%EC%88%9C-13ea5aaf6bf0">medium</a></span></div><span class="date">2026.03 - 2026.10</span></div>
         <ul>
-          <li><span class="en">Published research on the trust problem oracles pose when representing <b>RWAs (real-world assets)</b> on-chain (<a class="src" href="https://medium.com/blockchain-valley/rwa%EC%99%80-%EC%98%A4%EB%9D%BC%ED%81%B4%EC%9D%98%EA%B7%BC%EB%B3%B8%EC%A0%81-%EB%AA%A8%EC%88%9C-13ea5aaf6bf0">RWA and the Fundamental Contradiction of Oracles</a>).</span><span class="ko">리서치팀에서 <b>RWA(실물자산 토큰화)</b>와 오라클의 신뢰 문제를 분석해 기고 (<a class="src" href="https://medium.com/blockchain-valley/rwa%EC%99%80-%EC%98%A4%EB%9D%BC%ED%81%B4%EC%9D%98%EA%B7%BC%EB%B3%B8%EC%A0%81-%EB%AA%A8%EC%88%9C-13ea5aaf6bf0">RWA와 오라클의 근본적 모순</a>)</span></li>
-          <li><span class="en">Currently on the development team.</span><span class="ko">현재 개발팀으로 이동</span></li>
+          <li><span class="en">Published research on the trust problem oracles pose when representing RWAs (real-world assets) on-chain.</span><span class="ko">리서치팀에서 RWA(실물자산 토큰화)와 오라클의 신뢰 문제를 분석해 기고</span></li>
         </ul>
       </div>
 
@@ -348,8 +373,8 @@
       <div class="ent">
         <div class="ent-top"><div><span class="role"><span class="en">Cykor Hacking Club · Member</span><span class="ko">Cykor 해킹 동아리 · 정회원</span></span> <span class="org">- <span class="en">Korea University</span><span class="ko">고려대학교</span></span></div><span class="date">2021.03 - 2022.07</span></div>
         <ul>
-          <li><span class="en">Studied systems/web/crypto and pwnable techniques (<b>RTL · ROP</b>); participated in CTFs and practiced static/dynamic analysis and IDA/Ghidra reversing.</span><span class="ko">시스템·웹·암호학과 <b>RTL · ROP</b> 등 pwnable 공격기법 학습, CTF 참가 및 정적·동적 분석과 IDA·Ghidra 리버싱 연습</span></li>
-          <li><span class="en"><b>Taught RTL · ROP</b> to junior cohorts.</span><span class="ko"><b>후배 기수 대상 RTL · ROP 강의</b> 진행</span></li>
+          <li><span class="en">Studied systems/web/crypto and pwnable techniques; participated in CTFs and practiced static/dynamic analysis and IDA/Ghidra reversing.</span><span class="ko">시스템·웹·암호학과 pwnable 공격기법 학습, CTF 참가 및 정적·동적 분석과 IDA·Ghidra 리버싱 연습</span></li>
+          <li><span class="en">Taught RTL · ROP to junior cohorts.</span><span class="ko">후배 기수 대상 RTL · ROP 강의 진행</span></li>
         </ul>
       </div>
 
@@ -363,9 +388,25 @@
     <section class="sec" id="edu">
       <div class="sec-h"><span class="n">06</span><h2><span class="en">Education</span><span class="ko">학력</span></h2></div>
       <div class="ent">
-        <div class="ent-top"><div><span class="role"><span class="en">Korea University - School of Cybersecurity</span><span class="ko">고려대학교 스마트보안학부</span></span> <span class="org">- <a href="https://www.korea.ac.kr">korea.ac.kr</a></span></div><span class="date">2021.03 - 2027.02 <span class="en">(expected)</span><span class="ko">졸업 예정</span></span></div>
-        <div class="place"><span class="en">Enrolled</span><span class="ko">재학 중</span></div>
+        <div class="ent-top"><div><span class="role"><span class="en">Korea University</span><span class="ko">고려대학교</span></span></div><span class="date">2021.03 - 2027.02 <span class="en">(expected)</span><span class="ko">졸업 예정</span></span></div>
+        <ul class="edu-details">
+          <li>Bachelor of Smart Security &amp; Bachelor of Data Protection and Privacy</li>
+          <li><span class="en">Cumulative GPA: 3.92 / 4.5</span><span class="ko">전체 평점평균: 3.92 / 4.5</span></li>
+        </ul>
       </div>
+      <div class="ent">
+        <div class="ent-top"><div><span class="role"><span class="en">Gyeongsan Science High School</span><span class="ko">경산과학고등학교</span></span></div><span class="date">2018.03 - 2021.02</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="additional">
+      <div class="sec-h"><span class="n">07</span><h2><span class="en">Additional Information</span><span class="ko">추가 정보</span></h2></div>
+      <ul class="additional-list">
+        <li><strong><span class="en">Technical Skills:</span><span class="ko">기술:</span></strong> C, Python, Solidity, Linux, AWS (EC2/VPC), Prometheus/Grafana, Foundry, Git</li>
+        <li><strong><span class="en">Languages:</span><span class="ko">언어:</span></strong> <span class="en">Korean (Native), English (Intermediate)</span><span class="ko">한국어(모국어), 영어(중급)</span></li>
+        <li><strong><span class="en">Certification:</span><span class="ko">자격증:</span></strong> <span class="en">Network Administrator Lv.2</span><span class="ko">네트워크관리사 2급</span></li>
+        <li><strong><span class="en">Interests:</span><span class="ko">개인 관심사:</span></strong> <span class="en">Love running and reading philosophy; completed a half marathon in under two hours.</span><span class="ko">달리기와 철학책 읽기를 좋아하며, 하프마라톤을 2시간 안에 완주.</span></li>
+      </ul>
     </section>
 
   </main>
