@@ -7,7 +7,6 @@ excerpt: "최근 Validator에 관심을 두고 조사하던 중, 글로벌 최�
 ---
 
 <div class="upside-article" style="overflow-wrap:anywhere">
-<p><img alt="user99 · Upside Academy 3기" height="131" src="/assets/img/ethereum-validator-peerdas/author.png" width="741"/></p>
 <p>최근 Validator에 관심을 두고 조사하던 중, 글로벌 최상위 규모의 이더리움 Validator 인프라를 수년간 운영해 온 Four Pillars 소속 Rejamong 리서처님의 인프라 관련 자료를 접했다. 이번 글에서는 이 자료를 바탕으로, 단순한 소프트웨어 매뉴얼을 넘어 실무적인 관점에서의 Validator 인프라 운영과 아키텍처 설계 원칙을 정리해 보고자 한다.</p>
 <p>이더리움 Validator 운영은 겉으로 드러나는 구조보다 훨씬 많은 판단을 요구한다. ETH를 예치하고 클라이언트를 실행하는 것은 시작점일 뿐이며, 실제 운영에서는 클라이언트 구성, 키 관리, 서명 경로, 네트워크 레이턴시, 장애 복구, 모니터링 체계까지 함께 고려해야 한다.</p>
 <p>특히 운영 규모가 커질수록 개별 서버의 안정성보다 중요한 것은 장애가 발생했을 때 그 영향이 어디까지 전파되는지를 통제하는 일이다. 서버가 한 번 멈추는 것도 문제지만, 더 위험한 것은 특정 클라이언트에 운영 지분이 몰리는 것, 같은 키가 여러 환경에서 동시에 서명하는 것, 네트워크 지연으로 인해 블록 제안 기회를 놓치는 것이다.</p>

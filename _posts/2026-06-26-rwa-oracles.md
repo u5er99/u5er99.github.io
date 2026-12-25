@@ -7,7 +7,6 @@ excerpt: "2025년 이후 RWA(Real-World Asset)는 국채·부동산·사모대�
 ---
 
 <div class="upside-article" style="overflow-wrap:anywhere">
-<p><img alt="user99 · Upside Academy 3기" height="143" src="/assets/img/rwa-oracles/author.png" width="807"/></p>
 <h2><strong>1. RWA의 구조적 모순과 오라클의 위치</strong></h2>
 <h3><strong>1.1 RWA의 근본적 모순</strong></h3>
 <p>2025년 이후 RWA(Real-World Asset)는 국채·부동산·사모대출·원자재 등 블록체인 바깥에 존재하는 실물·금융 자산을 토큰으로 표상한 것으로, 블록체인 산업에서 가장 빠르게 성장한 분야의 하나로 자리 잡았다. BlackRock의 BUIDL, Franklin Templeton의 FOBXX, Apollo의 ACRED 등 기관급 토큰화 상품이 연이어 출시되면서, 토큰화는 실험적 단계를 넘어 실제 금융 인프라로 편입되기 시작했다. 그 배경에는 블록체인이 제공하는 실시간 결제·글로벌 접근성·프로그래머블 금융과, 전통 금융의 다단계 중개·느린 결제·높은 진입장벽 사이의 간극이 있다. 토큰화는 이 두 영역을 연결하려는 시도로 이해된다.</p>
